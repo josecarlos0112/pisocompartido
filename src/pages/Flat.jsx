@@ -1,18 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
-import { computeBalances, settleUp, rotateChores, weekNumber } from '../lib/balances.js';
+import { computeBalances, settleUp, rotateChores, weekNumber, round2 } from '../lib/balances.js';
 
-const eur = (n) => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+const eur = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const MONTH = new Date().toLocaleString('es-ES', { month: 'long' }).toUpperCase();
 
 export default function Flat({ session }) {
   const { id } = useParams();
-  const [tab, setTab] = useState('gastos');
+  const [tab, setTab] = useState('balance');
   const [flat, setFlat] = useState(null);
   const [members, setMembers] = useState([]);
   const [expenses, setExpenses] = useState([]);
   const [chores, setChores] = useState([]);
   const [err, setErr] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const load = async () => {
     const [f, m, e, c] = await Promise.all([
@@ -34,47 +36,67 @@ export default function Flat({ session }) {
   }, [members, expenses]);
   const transfers = useMemo(() => settleUp(balances), [balances]);
   const assigned = useMemo(() => rotateChores(chores, members, week), [chores, members, week]);
+  const total = round2(expenses.reduce((s, x) => s + Number(x.amount), 0));
+  const mine = me ? balances[me.id] ?? 0 : 0;
 
-  if (!flat) return <p className="center">Cargando piso…</p>;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(flat.invite_code); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* sin portapapeles */ }
+  };
+
+  if (!flat) return <p className="center">cargando piso…</p>;
   return (
-    <div>
-      <div className="card">
-        <h1>{flat.name}</h1>
-        <p className="muted">Código para invitar: <span className="tag">{flat.invite_code}</span> ·
-          {' '}{members.length} miembros: {members.map((m) => m.display_name).join(', ')}</p>
-        <nav className="tabs">
-          {['gastos', 'balance', 'tareas'].map((t) => (
-            <button key={t} className={tab === t ? 'active' : 'ghost'} onClick={() => setTab(t)}>
-              {t[0].toUpperCase() + t.slice(1)}</button>
-          ))}
-        </nav>
+    <div className="app">
+      <div className="bar">
+        <Link to="/" className="brand">piso/compartido</Link>
+        <button className="code" onClick={copy} title="Copiar código de invitación">{copied ? 'COPIADO' : flat.invite_code}</button>
       </div>
+      <p className="muted">{flat.name} · {members.map((m) => m.display_name).join(', ')}</p>
       {err && <p className="error">{err}</p>}
-      {tab === 'gastos' && <Expenses {...{ id, members, me, expenses, name, load, setErr }} />}
+
       {tab === 'balance' && (
-        <div className="grid">
-          <section className="card">
-            <h2>Saldos</h2>
-            <ul className="list">
-              {members.map((m) => (
-                <li key={m.id}>{m.display_name}
-                  <b className={balances[m.id] >= 0 ? 'pos' : 'neg'}>{eur(balances[m.id] ?? 0)}</b></li>
-              ))}
-            </ul>
-          </section>
-          <section className="card">
-            <h2>Cómo saldar cuentas</h2>
-            {transfers.length === 0 ? <p className="muted">Todo cuadrado 🎉</p> : (
+        <>
+          <div className={`hero ${mine < 0 ? 'neg' : ''}`}>
+            <span>{mine > 0 ? 'Te deben' : mine < 0 ? 'Debes' : 'Estás en paz'}</span>
+            <h1 className="big">{eur(Math.abs(mine))} €</h1>
+            <span>{transfers.length === 0 ? 'Nada pendiente en el piso' : `${transfers.length} transferencia${transfers.length > 1 ? 's' : ''} para cuadrar todo`}</span>
+          </div>
+
+          <div className="ticket" data-testid="ticket">
+            <div className="head">*** CUENTAS DE {MONTH} ***</div>
+            <hr />
+            {expenses.length === 0 && <div className="sub" style={{ textAlign: 'center' }}>sin gastos todavía</div>}
+            {expenses.slice(0, 6).map((x) => (
+              <div key={x.id}>
+                <div className="row"><span>{x.description.toUpperCase()}</span><span>{eur(Number(x.amount))}</span></div>
+                <div className="sub">pagó: {name(x.paid_by).toUpperCase()} · ÷{x.split_between?.length || members.length}</div>
+              </div>
+            ))}
+            <hr />
+            <div className="row total"><span>TOTAL</span><span>{eur(total)} €</span></div>
+          </div>
+
+          <div className="stack" style={{ marginTop: 8 }}>
+            <p className="label">Para quedar en paz</p>
+            {transfers.length === 0 ? <p className="muted">Todo cuadrado.</p> : (
               <ul className="list" data-testid="transfers">
                 {transfers.map((t, i) => (
-                  <li key={i}>{name(t.from)} → {name(t.to)} <b>{eur(t.amount)}</b></li>
+                  <li key={i} className="card"><span>{name(t.from)} → {name(t.to)}</span><b>{eur(t.amount)} €</b></li>
                 ))}
               </ul>
             )}
-          </section>
-        </div>
+          </div>
+        </>
       )}
-      {tab === 'tareas' && <Chores {...{ id, assigned, name, week, load, setErr }} />}
+
+      {tab === 'gastos' && <Expenses {...{ id, members, me, expenses, name, load, setErr }} />}
+      {tab === 'tareas' && <Chores {...{ id, assigned, name, week, load, setErr, me }} />}
+
+      <nav className="nav" aria-label="Secciones">
+        {[['balance', 'Balance'], ['gastos', 'Gastos'], ['tareas', 'Tareas']].map(([k, l]) => (
+          <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{l}</button>
+        ))}
+        <button className="add" onClick={() => setTab('gastos')}>+ Gasto</button>
+      </nav>
     </div>
   );
 }
@@ -97,43 +119,43 @@ function Expenses({ id, members, me, expenses, name, load, setErr }) {
   const del = async (eid) => { await supabase.from('expenses').delete().eq('id', eid); load(); };
   const toggle = (mid) => setSplit((s) => (s.includes(mid) ? s.filter((x) => x !== mid) : [...s, mid]));
   return (
-    <div className="grid">
-      <section className="card">
-        <h2>Nuevo gasto</h2>
-        <input placeholder="Descripción (ej. Compra Mercadona)" value={desc} onChange={(e) => setDesc(e.target.value)} />
-        <input placeholder="Importe €" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+    <>
+      <div className="panel">
+        <h3>Apuntar gasto</h3>
+        <label>Concepto<input placeholder="Compra Mercadona" value={desc} onChange={(e) => setDesc(e.target.value)} /></label>
+        <label>Importe (€)<input inputMode="decimal" placeholder="0,00" value={amount} onChange={(e) => setAmount(e.target.value)} style={{ fontFamily: 'var(--mono)' }} /></label>
         <label>Pagado por
           <select value={payer || me?.id || ''} onChange={(e) => setPayer(e.target.value)}>
             {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}
           </select>
         </label>
-        <p className="muted">Repartir entre (vacío = todos):</p>
-        <div className="chips">
-          {members.map((m) => (
-            <button key={m.id} className={split.includes(m.id) ? 'active' : 'ghost'}
-              onClick={() => toggle(m.id)}>{m.display_name}</button>
-          ))}
+        <div className="stack">
+          <span style={{ fontSize: 13, fontWeight: 500 }}>Entre quién se reparte <span className="muted">(ninguno = todos)</span></span>
+          <div className="chips">
+            {members.map((m) => (
+              <button key={m.id} className={`chip ${split.includes(m.id) ? 'on' : ''}`} onClick={() => toggle(m.id)}>{m.display_name}</button>
+            ))}
+          </div>
         </div>
-        <button onClick={add}>Añadir gasto</button>
-      </section>
-      <section className="card">
-        <h2>Historial</h2>
-        {expenses.length === 0 && <p className="muted">Sin gastos todavía.</p>}
-        <ul className="list">
-          {expenses.map((x) => (
-            <li key={x.id}>
-              <span>{x.description}<br /><small className="muted">pagó {name(x.paid_by)}</small></span>
-              <span><b>{eur(Number(x.amount))}</b>
-                <button className="link" onClick={() => del(x.id)} title="Borrar">✕</button></span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+        <button className="btn" onClick={add}>Añadir gasto</button>
+      </div>
+
+      <p className="label">Historial</p>
+      <div className="ticket">
+        {expenses.length === 0 && <div className="sub" style={{ textAlign: 'center' }}>sin gastos todavía</div>}
+        {expenses.map((x) => (
+          <div key={x.id}>
+            <div className="row"><span>{x.description.toUpperCase()}</span>
+              <span>{eur(Number(x.amount))}<button className="x" onClick={() => del(x.id)} aria-label={`Borrar ${x.description}`}>✕</button></span></div>
+            <div className="sub">pagó: {name(x.paid_by).toUpperCase()} · {new Date(x.created_at).toLocaleDateString('es-ES')}</div>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 
-function Chores({ id, assigned, name, week, load, setErr }) {
+function Chores({ id, assigned, name, week, load, setErr, me }) {
   const [title, setTitle] = useState('');
   const add = async () => {
     if (!title) return;
@@ -145,28 +167,27 @@ function Chores({ id, assigned, name, week, load, setErr }) {
     await supabase.from('chores').update({ done_week: c.done_week === week ? null : week }).eq('id', c.id);
     load();
   };
+  const mineCount = assigned.filter((c) => c.assignee === me?.id && c.done_week !== week).length;
   return (
-    <div className="grid">
-      <section className="card">
-        <h2>Tareas de esta semana</h2>
-        <p className="muted">Se rotan automáticamente cada lunes.</p>
-        <ul className="list">
-          {assigned.map((c) => (
-            <li key={c.id}>
-              <label className="check">
-                <input type="checkbox" checked={c.done_week === week} onChange={() => toggle(c)} />
-                <span className={c.done_week === week ? 'done' : ''}>{c.title}</span>
-              </label>
-              <span className="tag">{name(c.assignee)}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="card">
-        <h2>Nueva tarea</h2>
-        <input placeholder="Ej. Sacar la basura" value={title} onChange={(e) => setTitle(e.target.value)} />
-        <button onClick={add}>Añadir tarea</button>
-      </section>
-    </div>
+    <>
+      <div className="hero">
+        <span>Esta semana te toca</span>
+        <h1 className="big">{mineCount} tarea{mineCount === 1 ? '' : 's'}</h1>
+        <span>Los turnos rotan solos cada lunes.</span>
+      </div>
+      <ul className="list">
+        {assigned.map((c) => (
+          <li key={c.id} className={`task ${c.done_week === week ? 'done' : ''}`}>
+            <input type="checkbox" aria-label={`Hecha: ${c.title}`} checked={c.done_week === week} onChange={() => toggle(c)} />
+            <span className="t">{c.title}</span>
+            <span className="who">{name(c.assignee).toUpperCase()}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="panel">
+        <label>Nueva tarea<input placeholder="Sacar la basura" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+        <button className="btn" onClick={add}>Añadir tarea</button>
+      </div>
+    </>
   );
 }
