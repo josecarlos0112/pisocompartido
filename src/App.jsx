@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { supabase } from './lib/supabase.js';
 import Login from './pages/Login.jsx';
 import Home from './pages/Home.jsx';
 import Flat from './pages/Flat.jsx';
 import Account from './pages/Account.jsx';
+import Privacy from './pages/Privacy.jsx';
 import Splash from './components/Splash.jsx';
 import Onboarding from './components/Onboarding.jsx';
 
@@ -12,6 +13,7 @@ const KEY = 'pc_onboarded_v1';
 const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 
 export default function App() {
+  const loc = useLocation();
   const [session, setSession] = useState(undefined);
   const [splash, setSplash] = useState(true);
   const [onboarded, setOnboarded] = useState(seen);
@@ -27,10 +29,11 @@ export default function App() {
 
   const finishOnboarding = () => {
     try { localStorage.setItem(KEY, '1'); } catch { /* sin almacenamiento */ }
-    setOnboarded(true);
-    setReplay(false);
+    setOnboarded(true); setReplay(false);
   };
 
+  // La política de privacidad es pública, con o sin sesión
+  if (loc.pathname === '/privacidad') return <Privacy />;
   if (splash || session === undefined) return <Splash />;
   if (replay) return <Onboarding onDone={finishOnboarding} />;
   if (!onboarded && !session) return <Onboarding onDone={finishOnboarding} />;
