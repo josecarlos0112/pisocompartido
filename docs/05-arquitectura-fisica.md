@@ -1,0 +1,74 @@
+# 5. Arquitectura física
+
+## 5.1 Stack tecnológico
+| Capa | Tecnología | Versión | Motivo de la elección |
+|---|---|---|---|
+| Frontend | React | 18 | Estándar del sector; el equipo puede aprenderlo rápido |
+| Build | Vite | 5 | Arranque y build en segundos |
+| Enrutado | React Router | 6 | Rutas `/`, `/piso/:id` |
+| Backend | Supabase (BaaS) | — | Auth + PostgreSQL + API sin mantener servidor |
+| Base de datos | PostgreSQL | 15+ (gestionado) | Relacional, integridad referencial, RLS nativo |
+| Hosting | Vercel | — | CDN global, HTTPS, despliegue automático desde GitHub |
+| CI | GitHub Actions | — | Lint + tests en cada push |
+| Tests | Vitest · Playwright | 2 · 1.47 | Unitarios y end-to-end |
+| Calidad | ESLint | 9 | Estilo y errores comunes |
+
+**Alternativa descartada:** Laravel + MySQL en un VPS. Es lo que mejor conoce parte del equipo, pero exige montar y asegurar un servidor, lo cual no cabía en 4 días.
+
+## 5.2 Infraestructura y despliegue
+```mermaid
+flowchart LR
+  Dev[Desarrolladores] -- git push --> GH[GitHub<br/>josecarlos0112/pisocompartido]
+  GH -- webhook --> GA[GitHub Actions<br/>lint · unit · e2e]
+  GH -- integración --> V[Vercel<br/>build Vite]
+  V --> CDN[CDN global de Vercel<br/>HTTPS]
+  User[Usuario móvil] -- HTTPS --> CDN
+  User -- HTTPS + JWT --> SB[Supabase<br/>West EU · Irlanda]
+  SB --> PG[(PostgreSQL)]
+```
+
+| Elemento | Ubicación / valor |
+|---|---|
+| URL de producción | https://pisocompartido-tau.vercel.app |
+| Repositorio | https://github.com/josecarlos0112/pisocompartido |
+| Proyecto Supabase | región West EU (Irlanda), plan gratuito |
+| Rama de producción | `main` (cada push despliega) |
+| Previsualizaciones | Vercel genera una URL por rama/PR |
+
+**Pipeline DevOps mínimo:**
+1. Push o Pull Request a GitHub.
+2. GitHub Actions: `npm ci` → `npm run lint` → `npm test` → `npm run test:e2e`.
+3. Vercel construye (`vite build`) y publica la versión nueva.
+4. Si el CI falla, el PR se ve en rojo y no se debe fusionar.
+
+## 5.3 Base de datos
+Esquema en `supabase/schema.sql`.
+
+| Tabla | Campos clave | Restricciones |
+|---|---|---|
+| `flats` | id, name, invite_code, created_by | `invite_code` único |
+| `members` | id, flat_id, user_id, display_name | único (flat_id, user_id); borrado en cascada |
+| `expenses` | id, flat_id, description, amount, paid_by, split_between | `amount > 0`, `numeric(10,2)` |
+| `chores` | id, flat_id, title, done_week | borrado en cascada con el piso |
+
+Se usa `numeric(10,2)` para importes (no `float`) para evitar errores de coma flotante.
+
+## 5.4 Seguridad
+| Amenaza | Control |
+|---|---|
+| Acceso a datos de otro piso | **Row Level Security** en las 4 tablas; la función `is_member(flat_id)` se evalúa en cada consulta |
+| Descubrir pisos por fuerza bruta | La tabla `flats` no es listable; unirse solo es posible vía `join_flat`, que exige el código exacto (32⁶ ≈ 10⁹ combinaciones) |
+| Suplantación al unirse | `join_flat` inserta siempre `auth.uid()`; el cliente no puede elegir el usuario |
+| Robo de credenciales | Contraseñas gestionadas por Supabase Auth (hash); sesión con JWT |
+| Exposición de claves | En el cliente solo va la *anon key*, pública por diseño; la `service_role` nunca sale del panel |
+| Tráfico interceptado | HTTPS forzado en Vercel y Supabase |
+| Importes inválidos | Validación en cliente y `CHECK (amount > 0)` en BD |
+
+Limitación conocida del MVP: la confirmación de email está desactivada para agilizar la demo. En producción real se activaría.
+
+## 5.5 Escalabilidad y rendimiento
+- **Frontend estático** servido desde CDN: escala sin intervención.
+- **Bundle:** ~117 kB gzip, carga rápida en 4G.
+- **BD:** las consultas filtran siempre por `flat_id`; con muchos pisos se añadirían índices en `members(flat_id, user_id)` y `expenses(flat_id)`.
+- **Cálculo de saldos en cliente:** O(g·p) con g gastos y p participantes, trivial a escala de un piso. Si un piso tuviera miles de gastos, se movería a una vista o función SQL.
+- **Límites del plan gratuito:** suficientes para cientos de usuarios activos; al crecer se pasa a los planes de pago sin cambiar la arquitectura.
