@@ -4,6 +4,7 @@ import { supabase } from './lib/supabase.js';
 import Login from './pages/Login.jsx';
 import Home from './pages/Home.jsx';
 import Flat from './pages/Flat.jsx';
+import Account from './pages/Account.jsx';
 import Splash from './components/Splash.jsx';
 import Onboarding from './components/Onboarding.jsx';
 
@@ -14,6 +15,7 @@ export default function App() {
   const [session, setSession] = useState(undefined);
   const [splash, setSplash] = useState(true);
   const [onboarded, setOnboarded] = useState(seen);
+  const [replay, setReplay] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -26,14 +28,17 @@ export default function App() {
   const finishOnboarding = () => {
     try { localStorage.setItem(KEY, '1'); } catch { /* sin almacenamiento */ }
     setOnboarded(true);
+    setReplay(false);
   };
 
   if (splash || session === undefined) return <Splash />;
+  if (replay) return <Onboarding onDone={finishOnboarding} />;
   if (!onboarded && !session) return <Onboarding onDone={finishOnboarding} />;
   if (!session) return <Login />;
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<Home session={session} />} />
+      <Route path="/cuenta" element={<Account session={session} onReplayOnboarding={() => setReplay(true)} />} />
       <Route path="/piso/:id" element={<Flat session={session} />} />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>

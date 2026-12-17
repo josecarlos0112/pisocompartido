@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import TopBar from '../components/TopBar.jsx';
 import { supabase } from '../lib/supabase.js';
 import { IconBalance, IconReceipt, IconBroom, IconPlus } from '../components/Icons.jsx';
 import { computeBalances, settleUp, rotateChores, weekNumber, round2 } from '../lib/balances.js';
@@ -46,12 +47,17 @@ export default function Flat({ session }) {
 
   if (!flat) return <p className="center">cargando piso…</p>;
   return (
-    <div className="app" key={tab}>
-      <div className="bar">
-        <Link to="/" className="brand">piso/compartido</Link>
-        <button className="code" onClick={copy} title="Copiar código de invitación">{copied ? 'COPIADO' : flat.invite_code}</button>
+    <>
+    <TopBar name={me?.display_name ?? ''} back="/" right={
+      <button className="code" onClick={copy} aria-label="Copiar código de invitación">{copied ? 'COPIADO' : flat.invite_code}</button>
+    } />
+    <div className="app has-nav" key={tab}>
+      <div className="flat-head">
+        <h1 style={{ fontSize: 26 }}>{flat.name}</h1>
+        <div className="faces" aria-label={`${members.length} miembros`}>
+          {members.map((m) => <span key={m.id} className="face" title={m.display_name}>{m.display_name.slice(0, 1).toUpperCase()}</span>)}
+        </div>
       </div>
-      <p className="muted">{flat.name} · {members.map((m) => m.display_name).join(', ')}</p>
       {err && <p className="error">{err}</p>}
 
       {tab === 'balance' && (
@@ -99,6 +105,7 @@ export default function Flat({ session }) {
         <button className="add" onClick={() => setTab('gastos')}><IconPlus />Gasto</button>
       </nav>
     </div>
+    </>
   );
 }
 
@@ -171,11 +178,15 @@ function Chores({ id, assigned, name, week, load, setErr, me }) {
   const mineCount = assigned.filter((c) => c.assignee === me?.id && c.done_week !== week).length;
   return (
     <>
+      {assigned.length === 0 ? (
+        <div className="empty"><span className="mono">0 TAREAS</span><h2>Aún no hay turnos.</h2><p className="muted">Añade las tareas del piso y se repartirán solas cada lunes.</p></div>
+      ) : (
       <div className="hero">
         <span>Esta semana te toca</span>
         <h1 className="big">{mineCount} tarea{mineCount === 1 ? '' : 's'}</h1>
-        <span>Los turnos rotan solos cada lunes.</span>
+        <span>{mineCount === 0 ? 'Nada pendiente. Bien.' : 'Los turnos rotan solos cada lunes.'}</span>
       </div>
+      )}
       <ul className="list">
         {assigned.map((c) => (
           <li key={c.id} className={`task ${c.done_week === week ? 'done' : ''}`}>
