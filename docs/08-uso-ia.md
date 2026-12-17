@@ -24,6 +24,15 @@ flowchart LR
 | Diseño | Investigó apps del sector y generó 3 direcciones visuales en Claude Design | Eligió el estilo "ticket" con la barra de la opción C |
 | Documentación | Redactó los 8 documentos con diagramas | Revisó, corrigió y completó las pruebas manuales |
 
+### Iteraciones guiadas por pruebas reales
+El equipo probó la app instalada en un iPhone y envió capturas al agente. Cada ronda de feedback se convirtió en una versión nueva en minutos:
+
+| Feedback del equipo (con captura) | Respuesta del agente |
+|---|---|
+| "Mete más diseño" | v0.2: splash animado, onboarding de 3 pasos, iconos y animaciones |
+| Barra lateral en modo app, "Salir" desaparece al bajar, no hay menú de cuenta | v0.3: PWA con zonas seguras, cabecera fija, pantalla Mi cuenta |
+| No se ve la contraseña, el teclado tapa el campo, error en inglés, quieren foto e idioma | v0.4: botón de ojo, ajuste de teclado, errores traducidos, fotos, ES/EN, privacidad |
+
 ## 8.3 Puntos de control humano
 La IA no tomó decisiones irreversibles sola. El equipo intervino en:
 - Elección de idea, stack y diseño.
@@ -46,6 +55,7 @@ La IA no tomó decisiones irreversibles sola. El equipo intervino en:
 - **Comprensión del código:** existe riesgo de entregar código que el equipo no domina. Mitigación: lógica concentrada en un único fichero sencillo (`balances.js`) y revisión conjunta antes del pitch.
 - **Errores del agente:** al principio el agente intentó un flujo de Vercel que habría clonado el repo en uno nuevo; se corrigió con el flujo de importación.
 - **Contexto externo:** el agente asumió que `pisocompartido.vercel.app` era nuestro dominio y resultó ser de otro proyecto; lo detectó al ver la página y lo corrigió.
+- **Tests frágiles:** tres ejecuciones del CI fallaron porque el agente cambió textos de la interfaz sin actualizar los tests e2e. El pipeline lo detectó y se corrigió (ver doc 06, §6.4).
 - **Entorno restringido:** el agente no pudo ejecutar el e2e en local por la red; se validó en GitHub Actions.
 - **Dependencia de permisos:** varios pasos (autorizar apps, iniciar sesión) requieren al humano; es una limitación deseable por seguridad.
 
