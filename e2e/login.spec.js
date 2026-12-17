@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('splash → onboarding → login', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('status', { name: /Cargando/ })).toBeVisible();
+  await expect(page.getByRole('status', { name: /cargando/i })).toBeVisible();
   await expect(page.getByRole('heading', { name: /Cada gasto/ })).toBeVisible();
   await page.getByRole('button', { name: 'Siguiente' }).click();
   await page.getByRole('button', { name: 'Siguiente' }).click();
@@ -20,7 +20,7 @@ test('el onboarding no vuelve a salir', async ({ page }) => {
 
 test('cambiar a inglés y error claro sin email', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'EN' }).click();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(page.getByRole('heading', { name: /Every expense/ })).toBeVisible();
   await page.getByRole('button', { name: 'Skip' }).click();
   await page.getByRole('button', { name: 'Sign in' }).click();
