@@ -75,3 +75,15 @@ create policy members_update_own on public.members for update
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy members_delete_own on public.members for delete
   using (user_id = auth.uid());
+
+-- v0.4: foto de perfil
+alter table public.members add column if not exists avatar_url text;
+insert into storage.buckets (id, name, public) values ('avatars', 'avatars', true)
+  on conflict (id) do nothing;
+create policy avatars_read on storage.objects for select using (bucket_id = 'avatars');
+create policy avatars_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy avatars_update on storage.objects for update to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy avatars_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
