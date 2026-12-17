@@ -115,7 +115,6 @@ input:focus,select:focus{outline:none;border-color:var(--ink)}
 .ob-ticket .s{padding:0 14px 8px;font-size:11px;color:#666}
 .ob-ticket hr{border:0;border-top:1px dashed #999;height:0;padding:0}
 .ob-ticket .b{font-weight:600;padding-bottom:10px}
-.ob-ticket{background:transparent}
 .ob-ticket{animation:print .7s ease-out both}
 .ob-flow .pill{background:#111;color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:8px;font-size:16px}
 .ob-flow .pill i{font-style:normal;color:var(--lime)}
