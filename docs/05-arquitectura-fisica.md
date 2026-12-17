@@ -51,6 +51,8 @@ Esquema en `supabase/schema.sql`.
 | `expenses` | id, flat_id, description, amount, paid_by, split_between | `amount > 0`, `numeric(10,2)` |
 | `chores` | id, flat_id, title, done_week | borrado en cascada con el piso |
 
+Además, `members.avatar_url` guarda la URL pública de la foto de perfil, y el bucket de Storage `avatars` guarda las imágenes en la ruta `<user_id>/avatar.jpg`. El cliente las recorta a 320×320 px en JPEG antes de subirlas.
+
 Se usa `numeric(10,2)` para importes (no `float`) para evitar errores de coma flotante.
 
 ## 5.4 Seguridad
@@ -62,6 +64,8 @@ Se usa `numeric(10,2)` para importes (no `float`) para evitar errores de coma fl
 | Robo de credenciales | Contraseñas gestionadas por Supabase Auth (hash); sesión con JWT |
 | Exposición de claves | En el cliente solo va la *anon key*, pública por diseño; la `service_role` nunca sale del panel |
 | Tráfico interceptado | HTTPS forzado en Vercel y Supabase |
+| Subir o borrar la foto de otro usuario | Políticas de Storage: solo se puede escribir en la carpeta cuyo nombre es el propio `auth.uid()` |
+| Cambiar el nombre de otro miembro | Política `members_update_own`: solo se actualiza la fila propia |
 | Importes inválidos | Validación en cliente y `CHECK (amount > 0)` en BD |
 
 Limitación conocida del MVP: la confirmación de email está desactivada para agilizar la demo. En producción real se activaría.
@@ -72,3 +76,13 @@ Limitación conocida del MVP: la confirmación de email está desactivada para a
 - **BD:** las consultas filtran siempre por `flat_id`; con muchos pisos se añadirían índices en `members(flat_id, user_id)` y `expenses(flat_id)`.
 - **Cálculo de saldos en cliente:** O(g·p) con g gastos y p participantes, trivial a escala de un piso. Si un piso tuviera miles de gastos, se movería a una vista o función SQL.
 - **Límites del plan gratuito:** suficientes para cientos de usuarios activos; al crecer se pasa a los planes de pago sin cambiar la arquitectura.
+
+## 5.6 Cliente: PWA, idiomas y experiencia móvil
+| Aspecto | Implementación |
+|---|---|
+| App instalable | `manifest.webmanifest`, iconos 180/192/512 px y metaetiquetas de Apple para "Añadir a pantalla de inicio" |
+| Zonas seguras | `viewport-fit=cover` y `env(safe-area-inset-*)` en la cabecera fija y la barra inferior |
+| Teclado móvil | `visualViewport` calcula la altura del teclado (`--kb`); al enfocar un campo se centra en pantalla |
+| Idiomas | Diccionario ES/EN propio (`src/lib/i18n.jsx`) con contexto de React; idioma inicial según el navegador y guardado en `localStorage` |
+| Errores | `src/lib/errors.js` valida antes de enviar y traduce los errores de Supabase/red a mensajes accionables |
+| Movimiento | Animaciones CSS desactivadas con `prefers-reduced-motion` |

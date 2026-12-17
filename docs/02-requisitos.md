@@ -16,6 +16,12 @@
 | RF-11 | El sistema asigna las tareas por rotación semanal entre los miembros | Must |
 | RF-12 | Un miembro puede marcar una tarea como hecha en la semana actual | Should |
 | RF-13 | El usuario puede copiar el código de invitación con un toque | Could |
+| RF-14 | El usuario puede mostrar u ocultar la contraseña mientras la escribe | Should |
+| RF-15 | El usuario puede subir, cambiar y quitar una foto de perfil, visible para sus compañeros de piso | Could |
+| RF-16 | El usuario puede elegir el idioma de la interfaz (español / inglés) y se recuerda | Should |
+| RF-17 | El usuario tiene una pantalla de cuenta para cambiar nombre y contraseña y cerrar sesión | Should |
+| RF-18 | La primera vez se muestra una presentación (onboarding) de 3 pasos, que se puede volver a ver | Could |
+| RF-19 | La app muestra la política de privacidad y los créditos del equipo | Should |
 
 ## 2.2 Requisitos no funcionales
 | ID | Categoría | Requisito |
@@ -30,6 +36,11 @@
 | RNF-08 | Mantenibilidad | La lógica de negocio está aislada en funciones puras con tests unitarios |
 | RNF-09 | Calidad | Cada push a `main` ejecuta lint y tests automáticamente (CI) |
 | RNF-10 | Coste | Funciona dentro de los planes gratuitos de los proveedores |
+| RNF-11 | Usabilidad | Los errores se muestran en el idioma del usuario, explicando cómo corregirlos; nunca texto técnico |
+| RNF-12 | Usabilidad | Instalable como app web (PWA): respeta muesca/Dynamic Island y zona del gesto de inicio |
+| RNF-13 | Usabilidad | Con el teclado abierto, el campo activo queda visible sin desplazar a mano |
+| RNF-14 | Accesibilidad | Animaciones desactivadas si el sistema pide "reducir movimiento"; botones ≥ 44 px |
+| RNF-15 | Privacidad | Cumplimiento básico RGPD: política visible, datos en la UE, finalidad limitada |
 
 ## 2.3 Historias de usuario
 | ID | Historia | Criterios de aceptación |
