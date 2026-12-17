@@ -4,15 +4,32 @@ import { supabase } from './lib/supabase.js';
 import Login from './pages/Login.jsx';
 import Home from './pages/Home.jsx';
 import Flat from './pages/Flat.jsx';
+import Splash from './components/Splash.jsx';
+import Onboarding from './components/Onboarding.jsx';
+
+const KEY = 'pc_onboarded_v1';
+const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 
 export default function App() {
   const [session, setSession] = useState(undefined);
+  const [splash, setSplash] = useState(true);
+  const [onboarded, setOnboarded] = useState(seen);
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => sub.subscription.unsubscribe();
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const t = setTimeout(() => setSplash(false), reduce ? 400 : 1600);
+    return () => { sub.subscription.unsubscribe(); clearTimeout(t); };
   }, []);
-  if (session === undefined) return <p className="center">cargando…</p>;
+
+  const finishOnboarding = () => {
+    try { localStorage.setItem(KEY, '1'); } catch { /* sin almacenamiento */ }
+    setOnboarded(true);
+  };
+
+  if (splash || session === undefined) return <Splash />;
+  if (!onboarded && !session) return <Onboarding onDone={finishOnboarding} />;
   if (!session) return <Login />;
   return (
     <Routes>
