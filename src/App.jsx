@@ -12,21 +12,13 @@ export default function App() {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => sub.subscription.unsubscribe();
   }, []);
-  if (session === undefined) return <p className="center">Cargando…</p>;
+  if (session === undefined) return <p className="center">cargando…</p>;
   if (!session) return <Login />;
   return (
-    <>
-      <header className="top">
-        <a href="/">🏠 PisoCompartido</a>
-        <button className="link" onClick={() => supabase.auth.signOut()}>Salir</button>
-      </header>
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/piso/:id" element={<Flat session={session} />} />
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-      </main>
-    </>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/piso/:id" element={<Flat session={session} />} />
+      <Route path="*" element={<Navigate to="/" />} />
+    </Routes>
   );
 }

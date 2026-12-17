@@ -11,11 +11,9 @@ export default function Home() {
   const [code, setCode] = useState('');
   const [err, setErr] = useState('');
 
-  const load = async () => {
-    const { data } = await supabase.from('flats').select('*').order('created_at');
-    setFlats(data ?? []);
-  };
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    supabase.from('flats').select('*').order('created_at').then(({ data }) => setFlats(data ?? []));
+  }, []);
 
   const create = async () => {
     setErr('');
@@ -35,28 +33,44 @@ export default function Home() {
   };
 
   return (
-    <div className="grid">
-      <section className="card">
-        <h2>Mis pisos</h2>
-        {flats.length === 0 && <p className="muted">Aún no estás en ningún piso.</p>}
+    <div className="app" style={{ paddingBottom: 32 }}>
+      <div className="bar">
+        <span className="brand">piso/compartido</span>
+        <button className="link" onClick={() => supabase.auth.signOut()}>Salir</button>
+      </div>
+
+      <p className="label">Mis pisos</p>
+      {flats.length === 0 ? (
+        <div className="hero"><span>Aún no estás en ningún piso.</span><h2 style={{ fontSize: 28 }}>Crea uno o únete con un código.</h2></div>
+      ) : (
         <ul className="list">
           {flats.map((f) => (
-            <li key={f.id}><Link to={`/piso/${f.id}`}>{f.name}</Link>
-              <span className="tag">{f.invite_code}</span></li>
+            <li key={f.id}>
+              <Link to={`/piso/${f.id}`} className="card flatlink">
+                <span style={{ fontSize: 18, fontWeight: 700 }}>{f.name}</span>
+                <span className="code">{f.invite_code}</span>
+              </Link>
+            </li>
           ))}
         </ul>
-      </section>
-      <section className="card">
-        <h2>Crear o unirse</h2>
-        <input placeholder="Tu nombre" value={name} onChange={(e) => setName(e.target.value)} />
-        <input placeholder="Nombre del piso" value={flatName} onChange={(e) => setFlatName(e.target.value)} />
-        <button onClick={create}>Crear piso</button>
-        <hr />
-        <input placeholder="Código de invitación" value={code}
-          onChange={(e) => setCode(e.target.value.toUpperCase())} />
-        <button className="ghost" onClick={join}>Unirme</button>
-        {err && <p className="error">{err}</p>}
-      </section>
+      )}
+
+      <div className="panel">
+        <label>Tu nombre<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Cómo te verán en el piso" /></label>
+      </div>
+
+      <div className="panel">
+        <h3>Crear piso</h3>
+        <label>Nombre del piso<input value={flatName} onChange={(e) => setFlatName(e.target.value)} placeholder="Ej. Ponzano 14" /></label>
+        <button className="btn" onClick={create}>Crear piso</button>
+      </div>
+
+      <div className="panel">
+        <h3>Unirme a un piso</h3>
+        <label>Código de invitación<input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="K7MQ2P" style={{ fontFamily: 'var(--mono)', letterSpacing: '.1em' }} /></label>
+        <button className="btn ghost" onClick={join}>Unirme</button>
+      </div>
+      {err && <p className="error">{err}</p>}
     </div>
   );
 }
