@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
+import { IconBalance, IconReceipt, IconBroom, IconPlus } from '../components/Icons.jsx';
 import { computeBalances, settleUp, rotateChores, weekNumber, round2 } from '../lib/balances.js';
 
 const eur = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -45,7 +46,7 @@ export default function Flat({ session }) {
 
   if (!flat) return <p className="center">cargando piso…</p>;
   return (
-    <div className="app">
+    <div className="app" key={tab}>
       <div className="bar">
         <Link to="/" className="brand">piso/compartido</Link>
         <button className="code" onClick={copy} title="Copiar código de invitación">{copied ? 'COPIADO' : flat.invite_code}</button>
@@ -92,10 +93,10 @@ export default function Flat({ session }) {
       {tab === 'tareas' && <Chores {...{ id, assigned, name, week, load, setErr, me }} />}
 
       <nav className="nav" aria-label="Secciones">
-        {[['balance', 'Balance'], ['gastos', 'Gastos'], ['tareas', 'Tareas']].map(([k, l]) => (
-          <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{l}</button>
+        {[['balance', 'Balance', IconBalance], ['gastos', 'Gastos', IconReceipt], ['tareas', 'Tareas', IconBroom]].map(([k, l, I]) => (
+          <button key={k} className={`tab ${tab === k ? 'on' : ''}`} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}><I /><span>{l}</span></button>
         ))}
-        <button className="add" onClick={() => setTab('gastos')}>+ Gasto</button>
+        <button className="add" onClick={() => setTab('gastos')}><IconPlus />Gasto</button>
       </nav>
     </div>
   );
