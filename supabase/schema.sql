@@ -69,3 +69,9 @@ create policy expenses_all on public.expenses for all
   using (public.is_member(flat_id)) with check (public.is_member(flat_id));
 create policy chores_all on public.chores for all
   using (public.is_member(flat_id)) with check (public.is_member(flat_id));
+
+-- v0.3: cada usuario puede actualizar su nombre visible y salir de un piso
+create policy members_update_own on public.members for update
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy members_delete_own on public.members for delete
+  using (user_id = auth.uid());
