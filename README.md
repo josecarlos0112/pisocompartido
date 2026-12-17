@@ -2,6 +2,8 @@
 
 App web para gestionar los **gastos y tareas de un piso compartido**: quién ha pagado qué, quién debe a quién (con el mínimo de transferencias) y turnos de limpieza que rotan solos cada semana.
 
+**Demo:** https://pisocompartido-tau.vercel.app
+
 Capstone Project · Checkpoint 3 · Ingeniería Informática UAX 2026/27
 Equipo: José Carlos Zorrilla · Dimtry Kravets · Jorge Romojaro
 
