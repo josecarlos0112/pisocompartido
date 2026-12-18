@@ -1,6 +1,6 @@
 # 6. Informe de pruebas
 
-Versión evaluada: **v0.4** (commit `f87e0a9`) · Entorno: https://pisocompartido-tau.vercel.app
+Versión evaluada: **v0.5** (commit `4a19981`) · Entorno: https://pisocompartido-tau.vercel.app
 
 ## 6.1 Estrategia
 | Nivel | Herramienta | Qué cubre | Automatizado |
@@ -13,7 +13,7 @@ Versión evaluada: **v0.4** (commit `f87e0a9`) · Entorno: https://pisocompartid
 
 Los casos de prueba se generaron con ayuda de IA (Claude) a partir de los requisitos y se revisaron a mano (ver `08-uso-ia.md`).
 
-## 6.2 Pruebas unitarias — 13/13 ✅
+## 6.2 Pruebas unitarias — 17/17 ✅
 **`tests/balances.test.js`**
 | ID | Caso | Resultado esperado | Estado |
 |---|---|---|---|
@@ -35,6 +35,14 @@ Los casos de prueba se generaron con ayuda de IA (Claude) a partir de los requis
 | UT-12 | Error técnico desconocido | Mensaje genérico, nunca el texto técnico | ✅ |
 | UT-13 | Validación de email | `ana@gmail.com` ✓, `ana@gmail` ✗, vacío ✗ | ✅ |
 
+**`tests/members.test.js`**
+| ID | Caso | Resultado esperado | Estado |
+|---|---|---|---|
+| UT-14 | Miembro anonimizado `#3` | Se muestra "Compañero 3" | ✅ |
+| UT-15 | Miembro activo | Conserva su nombre | ✅ |
+| UT-16 | Rotación con un excompañero | Nunca se le asigna una tarea | ✅ |
+| UT-17 | Estadísticas del perfil | Suma lo pagado y cuenta los gastos | ✅ |
+
 ## 6.3 Pruebas end-to-end — 4/4 ✅ (`e2e/login.spec.js`)
 | ID | Caso | Estado |
 |---|---|---|
@@ -55,6 +63,7 @@ Cada push a `main` ejecuta `.github/workflows/ci.yml` (lint → unitarios → e2
 | #7 | v0.3 (PWA, cuenta) | ✅ | — |
 | #9 | v0.4 (idiomas, fotos) | ❌ | 2 selectores ambiguos: "Cargando" en minúscula y "EN" coincidía con "Siguiente" |
 | #10 | Corrección de selectores | ✅ | Selectores exactos (`exact: true`, regex sin mayúsculas) |
+| #11 | Docs v0.4 + Node 22 en CI | ✅ | — |
 
 **Lectura:** las 3 ejecuciones fallidas fueron por tests desactualizados tras cambios de interfaz, no por errores de la app. El pipeline cumplió su función: ningún cambio quedó "en verde" sin que los tests reflejaran la interfaz real. Las ejecuciones no listadas no se revisaron una a una; el historial completo está en la pestaña *Actions* del repositorio.
 
@@ -74,6 +83,11 @@ Cada push a `main` ejecuta `.github/workflows/ci.yml` (lint → unitarios → e2
 | MP-11 | RNF-01 | Tercera cuenta sin código abre `/piso/<id>` | No ve datos del piso | ⏳ |
 | MP-12 | HU-03 | Código inventado | "Ese código no existe…" | ⏳ |
 | MP-13 | HU-08 | 2 tareas con 2 miembros | Cada una asignada a uno distinto | ⏳ |
+| MP-14 | RF-20 | Gasto → ⋯ → Editar → cambiar importe | El saldo se recalcula | ⏳ |
+| MP-15 | RF-21 | Gasto → ⋯ → Eliminar | Pide confirmación y lo borra | ⏳ |
+| MP-16 | RF-22/23 | Tocar la cara de un compañero → tocar su foto | Perfil con estadísticas; foto a pantalla completa | ⏳ |
+| MP-17 | RF-24 | Con una cuenta de prueba en un piso de 2, eliminar la cuenta | El otro ve "Compañero N", sus saldos no cambian y el excompañero sale de los turnos | ⏳ |
+| MP-18 | RF-24 | Eliminar una cuenta que está sola en un piso | El piso desaparece | ⏳ |
 
 > Completar los ⏳ en la sesión de pruebas con los 3 miembros del equipo.
 

@@ -53,6 +53,8 @@ Esquema en `supabase/schema.sql`.
 
 Además, `members.avatar_url` guarda la URL pública de la foto de perfil, y el bucket de Storage `avatars` guarda las imágenes en la ruta `<user_id>/avatar.jpg`. El cliente las recorta a 320×320 px en JPEG antes de subirlas.
 
+`members.joined_at` y `members.left_at` registran cuándo entra y sale cada miembro. La función `delete_account()` aplica la regla de negocio de la sección 2.5 del documento de requisitos en una sola transacción.
+
 Se usa `numeric(10,2)` para importes (no `float`) para evitar errores de coma flotante.
 
 ## 5.4 Seguridad
@@ -66,6 +68,8 @@ Se usa `numeric(10,2)` para importes (no `float`) para evitar errores de coma fl
 | Tráfico interceptado | HTTPS forzado en Vercel y Supabase |
 | Subir o borrar la foto de otro usuario | Políticas de Storage: solo se puede escribir en la carpeta cuyo nombre es el propio `auth.uid()` |
 | Cambiar el nombre de otro miembro | Política `members_update_own`: solo se actualiza la fila propia |
+| Borrar la cuenta de otro usuario | `delete_account()` es `security definer` pero actúa solo sobre `auth.uid()`; solo pueden ejecutarla usuarios autenticados |
+| Pérdida de integridad al borrar un usuario | Las claves foráneas a `auth.users` usan `on delete set null`; `members` conserva la fila anonimizada (`left_at`) |
 | Importes inválidos | Validación en cliente y `CHECK (amount > 0)` en BD |
 
 Limitación conocida del MVP: la confirmación de email está desactivada para agilizar la demo. En producción real se activaría.
