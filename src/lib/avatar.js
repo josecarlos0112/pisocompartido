@@ -1,7 +1,7 @@
 import { supabase } from './supabase.js';
 
-// Reduce la imagen a 320x320 (recorte cuadrado centrado) y la sube a Storage.
-async function toSquareJpeg(file, size = 320) {
+// Reduce la imagen a 640x640 (recorte cuadrado centrado) y la sube a Storage.
+async function toSquareJpeg(file, size = 640) {
   const bmp = await createImageBitmap(file).catch(() => null);
   const img = bmp ?? await new Promise((res, rej) => {
     const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file);

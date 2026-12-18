@@ -252,3 +252,33 @@ input.bad,input[aria-invalid="true"]{border-color:var(--neg);background:#fff6f5}
 .legal h2{font-size:17px;margin:0 0 4px}
 .legal p{margin:0;font-size:15px;line-height:1.5;color:#2b2d28}
 .foot-link{align-self:center;color:var(--muted);font-size:13px;text-decoration:underline;padding:10px}
+
+/* ===== v0.5 ===== */
+.face-btn{border:0;background:none;padding:0;cursor:pointer;border-radius:50%;display:inline-flex;min-width:34px;min-height:34px;align-items:center;justify-content:center}
+.faces .face-btn{margin-left:-8px}.faces .face-btn:first-child{margin-left:0}
+.faces .face-btn .avatar{margin-left:0}
+.avatar.former{background:#c9ccc3;color:#5b5e57}
+.exp-row{display:flex;align-items:center;gap:6px}
+.exp-row .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.more{width:44px;height:44px;flex-shrink:0;border:0;background:none;color:#666;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-right:-10px}
+.more:active{background:var(--bg)}
+.danger-btn{background:var(--neg);color:#fff}
+.danger-btn:disabled{background:#d9a29e}
+.del-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
+/* Perfil de miembro */
+.ms-head{display:flex;align-items:center;gap:16px}
+.ms-photo{border:0;padding:0;background:none;border-radius:50%;cursor:zoom-in}
+.tag-you{font:600 11px var(--mono);background:var(--ink);color:var(--lime);padding:3px 7px;border-radius:6px;margin-left:8px;vertical-align:middle}
+.pill-former{display:inline-block;font:600 12px var(--mono);background:#c9ccc3;padding:4px 8px;border-radius:6px;margin-top:4px}
+.ms-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ms-stats>div{background:var(--paper);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.ms-stats span{font-size:12px;color:var(--muted)}
+.ms-stats b{font:600 20px var(--mono)}
+.ms-stats small{font-size:12px;color:var(--muted)}
+.ms-stats .pos-box b{color:var(--pos)}.ms-stats .neg-box b{color:var(--neg)}
+/* Visor de foto */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));animation:fade .2s ease both}
+.lightbox img{max-width:min(92vw,640px);max-height:72dvh;border-radius:20px;object-fit:contain}
+.lb-name{color:#fff;font-weight:700;font-size:18px}
+.lb-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}

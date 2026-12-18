@@ -87,3 +87,38 @@ create policy avatars_update on storage.objects for update to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy avatars_delete on storage.objects for delete to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- v0.5: eliminación de cuenta con anonimización
+alter table public.members add column if not exists joined_at timestamptz default now();
+alter table public.members add column if not exists left_at timestamptz;
+alter table public.members drop constraint if exists members_user_id_fkey;
+alter table public.members add constraint members_user_id_fkey
+  foreign key (user_id) references auth.users(id) on delete set null;
+alter table public.flats drop constraint if exists flats_created_by_fkey;
+alter table public.flats add constraint flats_created_by_fkey
+  foreign key (created_by) references auth.users(id) on delete set null;
+
+-- Borra la cuenta del usuario actual:
+--  · pisos donde queda alguien: su plaza pasa a "#N" (excompañero N, por orden de entrada) y se conservan gastos y saldos
+--  · pisos donde era el único: se eliminan
+create or replace function public.delete_account() returns void
+language plpgsql security definer set search_path = public, auth as $$
+declare uid uuid := auth.uid(); r record; pos int;
+begin
+  if uid is null then raise exception 'not authenticated'; end if;
+  for r in select id, flat_id from public.members where user_id = uid loop
+    if not exists (select 1 from public.members where flat_id = r.flat_id and user_id is not null and user_id <> uid) then
+      delete from public.flats where id = r.flat_id;
+    else
+      select n into pos from (
+        select id, row_number() over (order by joined_at, id) as n from public.members where flat_id = r.flat_id
+      ) x where x.id = r.id;
+      update public.members
+        set display_name = '#' || pos, avatar_url = null, left_at = now(), user_id = null
+        where id = r.id;
+    end if;
+  end loop;
+  delete from auth.users where id = uid;
+end $$;
+revoke all on function public.delete_account() from public, anon;
+grant execute on function public.delete_account() to authenticated;
