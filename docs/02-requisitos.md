@@ -22,6 +22,11 @@
 | RF-17 | El usuario tiene una pantalla de cuenta para cambiar nombre y contraseña y cerrar sesión | Should |
 | RF-18 | La primera vez se muestra una presentación (onboarding) de 3 pasos, que se puede volver a ver | Could |
 | RF-19 | La app muestra la política de privacidad y los créditos del equipo | Should |
+| RF-20 | Un miembro puede editar un gasto (concepto, importe, pagador, participantes) desde un menú de opciones | Must |
+| RF-21 | Borrar un gasto pide confirmación | Should |
+| RF-22 | Un miembro puede ver el perfil de otro miembro del mismo piso: foto, fecha de entrada, total pagado, saldo y tareas de la semana | Should |
+| RF-23 | La foto de un miembro se puede ampliar a pantalla completa | Could |
+| RF-24 | El usuario puede eliminar su cuenta tras ver sus saldos pendientes y escribir una palabra de confirmación | Must |
 
 ## 2.2 Requisitos no funcionales
 | ID | Categoría | Requisito |
@@ -80,3 +85,12 @@ flowchart LR
 ### CU-06 Ver transferencias para saldar
 - **Flujo:** el sistema calcula saldos netos → separa deudores y acreedores → empareja de mayor a menor deuda → devuelve la lista de transferencias.
 - **Postcondición:** la suma de transferencias cuadra todos los saldos a 0.
+
+## 2.5 Regla de negocio: eliminación de cuenta
+| Caso | Comportamiento | Motivo |
+|---|---|---|
+| Piso con más miembros | La plaza se anonimiza como **"Compañero N"** (N = orden de entrada). Se borran el nombre, la foto y el vínculo con la cuenta. Sus gastos se conservan | Si se borraran sus gastos, los saldos de los demás dejarían de cuadrar |
+| Piso donde era el único miembro | El piso se elimina con todos sus datos | No queda nadie a quien afecte |
+| Tareas | El excompañero sale de la rotación | No puede hacer tareas |
+| Saldos pendientes | Se avisa antes de borrar, con el importe por piso | Facilitar que se salden antes |
+| Cuenta, email y foto | Se eliminan de forma definitiva | RGPD, derecho de supresión |
