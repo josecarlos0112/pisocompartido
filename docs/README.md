@@ -8,3 +8,4 @@
 6. [Informe de pruebas](06-informe-pruebas.md)
 7. [Guía de usuario](07-guia-usuario.md)
 8. [Uso de IA y evaluación](08-uso-ia.md)
+9. [Guion de la demo y cuentas de prueba](09-guion-demo.md)
