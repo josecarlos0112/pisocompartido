@@ -7,6 +7,8 @@ import { uploadAvatar, removeAvatar } from '../lib/avatar.js';
 import TopBar from '../components/TopBar.jsx';
 import Avatar from '../components/Avatar.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
+import Sheet from '../components/Sheet.jsx';
+import { computeBalances } from '../lib/balances.js';
 
 const TEAM = ['José Carlos Zorrilla', 'Dmitry Kravets', 'Jorge Romojaro'];
 
@@ -55,6 +57,41 @@ export default function Account({ session, onReplayOnboarding }) {
   };
   const logout = async () => { await supabase.auth.signOut(); nav('/'); };
 
+  // ---- Eliminar cuenta ----
+  const [delOpen, setDelOpen] = useState(false);
+  const [debts, setDebts] = useState(null);
+  const [confirmTxt, setConfirmTxt] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const locale = lang === 'en' ? 'en-GB' : 'es-ES';
+  const eur = (n) => `${Math.abs(n).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
+  const openDelete = async () => {
+    setDelOpen(true); setConfirmTxt(''); setDebts(null);
+    // Calcula el saldo del usuario en cada piso para avisar antes de borrar
+    const { data: mine } = await supabase.from('members').select('id, flat_id, flats(name)').eq('user_id', user.id);
+    const out = [];
+    for (const m of mine ?? []) {
+      const [{ data: ms }, { data: ex }] = await Promise.all([
+        supabase.from('members').select('id').eq('flat_id', m.flat_id),
+        supabase.from('expenses').select('amount, paid_by, split_between').eq('flat_id', m.flat_id),
+      ]);
+      try {
+        const b = computeBalances(ms ?? [], (ex ?? []).map((x) => ({ ...x, amount: Number(x.amount) })))[m.id] ?? 0;
+        if (Math.abs(b) >= 0.01) out.push({ flat: m.flats?.name ?? '?', amount: b });
+      } catch { /* sin gastos válidos */ }
+    }
+    setDebts(out);
+  };
+  const doDelete = async () => {
+    setDeleting(true); setErr('');
+    try { if (photo) await supabase.storage.from('avatars').remove([`${user.id}/avatar.jpg`]); } catch { /* la foto es opcional */ }
+    const { error } = await supabase.rpc('delete_account');
+    if (error) { setDeleting(false); return setErr(friendly(lang, error)); }
+    await supabase.auth.signOut();
+    nav('/');
+  };
+  const word = t('confirmWord');
+
   return (
     <>
       <TopBar name={name} photo={photo} back="/" noAccount />
@@ -101,6 +138,11 @@ export default function Account({ session, onReplayOnboarding }) {
           <li><button className="danger" onClick={logout}>{t('logout')}<span aria-hidden="true">›</span></button></li>
         </ul>
 
+        <p className="label">{t('danger')}</p>
+        <ul className="menu">
+          <li><button className="danger" onClick={openDelete}>{t('deleteAccount')}<span aria-hidden="true">›</span></button></li>
+        </ul>
+
         <p className="label">{t('credits')}</p>
         <div className="credits">
           {TEAM.map((n) => (
@@ -110,6 +152,38 @@ export default function Account({ session, onReplayOnboarding }) {
         </div>
         <p className="muted mono" style={{ fontSize: 11, textAlign: 'center' }}>piso/compartido · v0.4</p>
       </div>
+
+      {delOpen && (
+        <Sheet label={t('deleteAccount')} onClose={() => !deleting && setDelOpen(false)}>
+          <h2>{t('deleteAccount')}</h2>
+          <p className="muted" style={{ fontSize: 15 }}>{t('delIntro')}</p>
+          <ul className="del-list">
+            <li>{t('delP1')}</li>
+            <li>{t('delP2')}</li>
+            <li>{t('delP3')}</li>
+          </ul>
+          {debts === null && <p className="muted mono" style={{ fontSize: 13 }}>{t('loading')}</p>}
+          {debts?.length > 0 && (
+            <div className="error-box">
+              <b>{t('delDebts')}</b>
+              <ul style={{ margin: '6px 0', paddingLeft: 18 }}>
+                {debts.map((d, i) => (
+                  <li key={i}>{d.amount < 0 ? t('youOweIn', { a: eur(d.amount), f: d.flat }) : t('owedIn', { a: eur(d.amount), f: d.flat })}</li>
+                ))}
+              </ul>
+              <span>{t('delSettleFirst')}</span>
+            </div>
+          )}
+          <label>{t('typeToConfirm', { w: word })}
+            <input value={confirmTxt} onChange={(e) => setConfirmTxt(e.target.value.toUpperCase())} autoCapitalize="characters" autoCorrect="off" className="mono" placeholder={word} />
+          </label>
+          {err && <p className="error-box" role="alert">{err}</p>}
+          <button className="btn danger-btn" disabled={confirmTxt !== word || deleting || debts === null} onClick={doDelete}>
+            {deleting ? t('deleting') : t('deleteForever')}
+          </button>
+          <button className="link" onClick={() => setDelOpen(false)} disabled={deleting}>{t('cancel')}</button>
+        </Sheet>
+      )}
     </>
   );
 }

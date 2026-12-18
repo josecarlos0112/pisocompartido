@@ -43,7 +43,23 @@ const ES = {
   credits: 'Créditos', creditsX: 'Proyecto Capstone · Grado en Ingeniería Informática · Universidad Alfonso X el Sabio · 2026/27',
   // privacy
   privacyTitle: 'Política de privacidad', updated: 'Última actualización: diciembre de 2026',
-}
+  // v0.5
+  formerMate: 'Compañero {n}', formerTag: 'Ya no está', options: 'Opciones de {x}', edit: 'Editar', delete: 'Eliminar',
+  editExpense: 'Editar gasto', saveChanges: 'Guardar cambios', confirmDelExp: '¿Eliminar «{x}»? Los saldos se recalcularán.',
+  deleted: 'Eliminado', saved: 'Guardado',
+  memberSince: 'En el piso desde {d}', paidTotal: 'Ha pagado', balanceIn: 'Saldo en el piso', expensesN: '{n} gasto(s)',
+  choresWeek: 'Tareas esta semana', none: 'Ninguna', you: 'Tú', viewPhoto: 'Ver foto de {x}', close: 'Cerrar',
+  formerInfo: 'Esta persona eliminó su cuenta. Sus gastos se conservan para que las cuentas cuadren, y ya no entra en los turnos.',
+  danger: 'Zona peligrosa', deleteAccount: 'Eliminar mi cuenta',
+  delIntro: 'Esto no se puede deshacer. Antes de seguir, revisa lo que pasará:',
+  delP1: 'Se borran tu cuenta, tu email y tu foto.',
+  delP2: 'En los pisos con más gente, tus gastos se conservan y aparecerás como «Compañero N».',
+  delP3: 'Los pisos donde estás solo se eliminan.',
+  delDebts: 'Tienes cuentas pendientes:', youOweIn: 'Debes {a} en {f}', owedIn: 'Te deben {a} en {f}',
+  delSettleFirst: 'Lo ideal es saldarlas antes. Si sigues, el saldo quedará a nombre del excompañero.',
+  typeToConfirm: 'Escribe {w} para confirmar', confirmWord: 'ELIMINAR', deleteForever: 'Eliminar definitivamente',
+  deleting: 'Eliminando…',
+};
 
 const EN = {
   tagline: 'clear accounts, peaceful flat',
@@ -82,6 +98,21 @@ const EN = {
   photoSaved: 'Photo updated', photoRemoved: 'Photo removed',
   credits: 'Credits', creditsX: 'Capstone Project · BSc Computer Engineering · Universidad Alfonso X el Sabio · 2026/27',
   privacyTitle: 'Privacy policy', updated: 'Last updated: December 2026',
+  formerMate: 'Flatmate {n}', formerTag: 'Left', options: 'Options for {x}', edit: 'Edit', delete: 'Delete',
+  editExpense: 'Edit expense', saveChanges: 'Save changes', confirmDelExp: 'Delete “{x}”? Balances will be recalculated.',
+  deleted: 'Deleted', saved: 'Saved',
+  memberSince: 'In the flat since {d}', paidTotal: 'Has paid', balanceIn: 'Balance in this flat', expensesN: '{n} expense(s)',
+  choresWeek: 'Chores this week', none: 'None', you: 'You', viewPhoto: "View {x}'s photo", close: 'Close',
+  formerInfo: 'This person deleted their account. Their expenses are kept so balances still add up, and they are out of the rota.',
+  danger: 'Danger zone', deleteAccount: 'Delete my account',
+  delIntro: "This can't be undone. Before you continue, here's what will happen:",
+  delP1: 'Your account, email and photo are deleted.',
+  delP2: 'In flats with other people, your expenses are kept and you will show as “Flatmate N”.',
+  delP3: 'Flats where you are the only member are deleted.',
+  delDebts: 'You have pending balances:', youOweIn: 'You owe {a} in {f}', owedIn: "You're owed {a} in {f}",
+  delSettleFirst: 'Ideally settle them first. If you continue, the balance stays under the former flatmate.',
+  typeToConfirm: 'Type {w} to confirm', confirmWord: 'DELETE', deleteForever: 'Delete permanently',
+  deleting: 'Deleting…',
 };
 
 export const DICTS = { es: ES, en: EN };
