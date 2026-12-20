@@ -1,5 +1,7 @@
 # Documentación del Capstone — piso/compartido
 
+> English version: [en/README.md](en/README.md)
+
 1. [Business Case](01-business-case.md)
 2. [Especificación de requisitos](02-requisitos.md)
 3. [Plan del proyecto](03-plan-proyecto.md)

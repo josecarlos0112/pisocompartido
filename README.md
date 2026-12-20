@@ -35,6 +35,7 @@ src/pages/            Login, Home (crear/unirse a piso), Flat (gastos, balance, 
 supabase/schema.sql   tablas + políticas RLS
 tests/  e2e/          pruebas
 docs/                 documentación del capstone
+docs/en/              capstone documentation (English)
 ```
 
 ## Flujo de trabajo
