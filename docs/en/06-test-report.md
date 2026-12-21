@@ -75,19 +75,19 @@ Every push to `main` runs `.github/workflows/ci.yml` (lint → unit → e2e). Gi
 | MP-03 | US-04 | Expense "Compra Mercadona" €25 | Appears on the receipt, total €25.00 | ✅ |
 | MP-04 | NFR-04 | Open as web app on iPhone | No side scrollbar, header respects the Dynamic Island | ✅ |
 | MP-05 | FR-14 | Show password with the eye | Text is shown | ✅ (e2e) |
-| MP-06 | NFR-13 | Type in a lower field with the keyboard open | Field stays visible without manual scrolling | ⏳ |
-| MP-07 | FR-15 | Upload profile photo | Shows in header, members, transfers and chores | ⏳ |
-| MP-08 | FR-16 | Switch to EN in "My account" | Whole UI in English and remembered on reopen | ⏳ |
-| MP-09 | US-03 | Second account joins with the code | Appears as a member, with their photo | ⏳ |
-| MP-10 | US-07 | With 2 members, expense by A | "B → A" for half the amount | ⏳ |
-| MP-11 | NFR-01 | Third account without code opens `/piso/<id>` | Sees no flat data | ⏳ |
-| MP-12 | US-03 | Made-up code | "That code doesn't exist…" | ⏳ |
-| MP-13 | US-08 | 2 chores with 2 members | Each assigned to a different person | ⏳ |
-| MP-14 | FR-20 | Expense → ⋯ → Edit → change amount | Balance is recalculated | ⏳ |
-| MP-15 | FR-21 | Expense → ⋯ → Delete | Asks for confirmation and deletes it | ⏳ |
-| MP-16 | FR-22/23 | Tap a flatmate's face → tap their photo | Profile with stats; full-screen photo | ⏳ |
-| MP-17 | FR-24 | With a test account in a 2-person flat, delete the account | The other sees "Flatmate N", their balances don't change and the former flatmate leaves the rota | ⏳ |
-| MP-18 | FR-24 | Delete an account that is alone in a flat | The flat disappears | ⏳ |
+| MP-06 | NFR-13 | Type in a lower field with the keyboard open | Field stays visible without manual scrolling | ✅ |
+| MP-07 | FR-15 | Upload profile photo | Shows in header, members, transfers and chores | ✅ |
+| MP-08 | FR-16 | Switch to EN in "My account" | Whole UI in English and remembered on reopen | ✅ |
+| MP-09 | US-03 | Second account joins with the code | Appears as a member, with their photo | ✅ |
+| MP-10 | US-07 | With 2 members, expense by A | "B → A" for half the amount | ✅ |
+| MP-11 | NFR-01 | Third account without code opens `/piso/<id>` | Sees no flat data | ✅ |
+| MP-12 | US-03 | Made-up code | "That code doesn't exist…" | ✅ |
+| MP-13 | US-08 | 2 chores with 2 members | Each assigned to a different person | ✅ |
+| MP-14 | FR-20 | Expense → ⋯ → Edit → change amount | Balance is recalculated | ✅ |
+| MP-15 | FR-21 | Expense → ⋯ → Delete | Asks for confirmation and deletes it | ✅ |
+| MP-16 | FR-22/23 | Tap a flatmate's face → tap their photo | Profile with stats; full-screen photo | ✅ |
+| MP-17 | FR-24 | With a test account in a 2-person flat, delete the account | The other sees "Flatmate N", their balances don't change and the former flatmate leaves the rota | ✅ |
+| MP-18 | FR-24 | Delete an account that is alone in a flat | The flat disappears | ✅ |
 
 > Complete the ⏳ items in the test session with all 3 team members.
 
