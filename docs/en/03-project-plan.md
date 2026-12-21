@@ -29,18 +29,19 @@ flowchart LR
 | José Carlos Zorrilla | Tech lead · Backend · DevOps | Architecture, DB and security (Supabase), CI/CD, deployment |
 | Dmitry Kravets | Frontend · QA | React screens, design, testing and test report |
 | Jorge Romojaro | Product · Documentation | Business case, requirements, user guide, pitch script |
+| Mohamed ElGhali Sabil | Demo · Validation | Live demo, user validation and support with manual testing |
 
 Summary RACI matrix (R = responsible, A = approves, C = consulted):
 
-| Deliverable | José | Dmitry | Jorge |
-|---|---|---|---|
-| Business case | C | C | R/A |
-| Requirements | C | C | R/A |
-| Logical and physical architecture | R/A | C | C |
-| MVP (code) | R/A | R | C |
-| Test report | C | R/A | C |
-| User guide | C | C | R/A |
-| Slides and pitch | R | R | R/A |
+| Deliverable | José | Dmitry | Jorge | Mohamed |
+|---|---|---|---|---|
+| Business case | C | C | R/A | C |
+| Requirements | C | C | R/A | C |
+| Logical and physical architecture | R/A | C | C | C |
+| MVP (code) | R/A | R | C | C |
+| Test report | C | R/A | C | R |
+| User guide | C | C | R/A | C |
+| Slides and pitch | R | R | R/A | R |
 
 ## 3.3 Work breakdown structure (WBS)
 ```

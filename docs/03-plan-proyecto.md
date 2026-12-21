@@ -29,18 +29,19 @@ flowchart LR
 | José Carlos Zorrilla | Tech lead · Backend · DevOps | Arquitectura, BD y seguridad (Supabase), CI/CD, despliegue |
 | Dmitry Kravets | Frontend · QA | Pantallas React, diseño, pruebas e informe de pruebas |
 | Jorge Romojaro | Producto · Documentación | Business case, requisitos, guía de usuario, guion del pitch |
+| Mohamed ElGhali Sabil | Demo · Validación | Demo en vivo, validación con usuarios y apoyo en pruebas manuales |
 
 Matriz RACI resumida (R = responsable, A = aprueba, C = consultado):
 
-| Entregable | José | Dmitry | Jorge |
-|---|---|---|---|
-| Business case | C | C | R/A |
-| Requisitos | C | C | R/A |
-| Arquitectura lógica y física | R/A | C | C |
-| MVP (código) | R/A | R | C |
-| Informe de pruebas | C | R/A | C |
-| Guía de usuario | C | C | R/A |
-| Slides y pitch | R | R | R/A |
+| Entregable | José | Dmitry | Jorge | Mohamed |
+|---|---|---|---|---|
+| Business case | C | C | R/A | C |
+| Requisitos | C | C | R/A | C |
+| Arquitectura lógica y física | R/A | C | C | C |
+| MVP (código) | R/A | R | C | C |
+| Informe de pruebas | C | R/A | C | R |
+| Guía de usuario | C | C | R/A | C |
+| Slides y pitch | R | R | R/A | R |
 
 ## 3.3 Estructura de descomposición del trabajo (WBS)
 ```
