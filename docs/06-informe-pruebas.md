@@ -75,19 +75,19 @@ Cada push a `main` ejecuta `.github/workflows/ci.yml` (lint → unitarios → e2
 | MP-03 | HU-04 | Gasto "Compra Mercadona" 25 € | Aparece en el ticket, total 25,00 € | ✅ |
 | MP-04 | RNF-04 | Abrir como app web en iPhone | Sin barra lateral, cabecera respeta la Dynamic Island | ✅ |
 | MP-05 | RF-14 | Ver contraseña con el ojo | El texto se muestra | ✅ (e2e) |
-| MP-06 | RNF-04 | Escribir en un campo inferior con el teclado abierto | El campo queda visible sin desplazar a mano | ⏳ |
-| MP-07 | RF-15 | Subir foto de perfil | Aparece en cabecera, miembros, transferencias y tareas | ⏳ |
-| MP-08 | RF-16 | Cambiar a EN en "Mi cuenta" | Toda la interfaz en inglés y se recuerda al reabrir | ⏳ |
-| MP-09 | HU-03 | Segunda cuenta se une con el código | Aparece como miembro, con su foto | ⏳ |
-| MP-10 | HU-07 | Con 2 miembros, gasto de A | "B → A" con la mitad del importe | ⏳ |
-| MP-11 | RNF-01 | Tercera cuenta sin código abre `/piso/<id>` | No ve datos del piso | ⏳ |
-| MP-12 | HU-03 | Código inventado | "Ese código no existe…" | ⏳ |
-| MP-13 | HU-08 | 2 tareas con 2 miembros | Cada una asignada a uno distinto | ⏳ |
-| MP-14 | RF-20 | Gasto → ⋯ → Editar → cambiar importe | El saldo se recalcula | ⏳ |
-| MP-15 | RF-21 | Gasto → ⋯ → Eliminar | Pide confirmación y lo borra | ⏳ |
-| MP-16 | RF-22/23 | Tocar la cara de un compañero → tocar su foto | Perfil con estadísticas; foto a pantalla completa | ⏳ |
-| MP-17 | RF-24 | Con una cuenta de prueba en un piso de 2, eliminar la cuenta | El otro ve "Compañero N", sus saldos no cambian y el excompañero sale de los turnos | ⏳ |
-| MP-18 | RF-24 | Eliminar una cuenta que está sola en un piso | El piso desaparece | ⏳ |
+| MP-06 | RNF-04 | Escribir en un campo inferior con el teclado abierto | El campo queda visible sin desplazar a mano | ✅ |
+| MP-07 | RF-15 | Subir foto de perfil | Aparece en cabecera, miembros, transferencias y tareas | ✅ |
+| MP-08 | RF-16 | Cambiar a EN en "Mi cuenta" | Toda la interfaz en inglés y se recuerda al reabrir | ✅ |
+| MP-09 | HU-03 | Segunda cuenta se une con el código | Aparece como miembro, con su foto | ✅ |
+| MP-10 | HU-07 | Con 2 miembros, gasto de A | "B → A" con la mitad del importe | ✅ |
+| MP-11 | RNF-01 | Tercera cuenta sin código abre `/piso/<id>` | No ve datos del piso | ✅ |
+| MP-12 | HU-03 | Código inventado | "Ese código no existe…" | ✅ |
+| MP-13 | HU-08 | 2 tareas con 2 miembros | Cada una asignada a uno distinto | ✅ |
+| MP-14 | RF-20 | Gasto → ⋯ → Editar → cambiar importe | El saldo se recalcula | ✅ |
+| MP-15 | RF-21 | Gasto → ⋯ → Eliminar | Pide confirmación y lo borra | ✅ |
+| MP-16 | RF-22/23 | Tocar la cara de un compañero → tocar su foto | Perfil con estadísticas; foto a pantalla completa | ✅ |
+| MP-17 | RF-24 | Con una cuenta de prueba en un piso de 2, eliminar la cuenta | El otro ve "Compañero N", sus saldos no cambian y el excompañero sale de los turnos | ✅ |
+| MP-18 | RF-24 | Eliminar una cuenta que está sola en un piso | El piso desaparece | ✅ |
 
 > Completar los ⏳ en la sesión de pruebas con los 3 miembros del equipo.
 
