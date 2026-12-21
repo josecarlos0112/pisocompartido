@@ -89,8 +89,6 @@ Cada push a `main` ejecuta `.github/workflows/ci.yml` (lint → unitarios → e2
 | MP-17 | RF-24 | Con una cuenta de prueba en un piso de 2, eliminar la cuenta | El otro ve "Compañero N", sus saldos no cambian y el excompañero sale de los turnos | ✅ |
 | MP-18 | RF-24 | Eliminar una cuenta que está sola en un piso | El piso desaparece | ✅ |
 
-> Completar los ⏳ en la sesión de pruebas con los 3 miembros del equipo.
-
 ## 6.6 Defectos encontrados en pruebas manuales
 | ID | Descripción | Severidad | Estado |
 |---|---|---|---|
@@ -99,8 +97,8 @@ Cada push a `main` ejecuta `.github/workflows/ci.yml` (lint → unitarios → e2
 | D-03 | El contenido quedaba bajo la hora/Dynamic Island y "Salir" desaparecía al bajar | Media | Corregido v0.3 (cabecera fija + zonas seguras) |
 | D-04 | Error de Supabase en inglés ("Anonymous sign-ins are disabled") con la interfaz en español | Media | Corregido v0.4 (validación previa + traducción) |
 | D-05 | No se podía ver la contraseña escrita | Baja | Corregido v0.4 |
-| D-06 | Con el teclado abierto, el campo inferior quedaba oculto | Media | Corregido v0.4 (pendiente confirmar MP-06) |
+| D-06 | Con el teclado abierto, el campo inferior quedaba oculto | Media | Corregido v0.4 (verificado en MP-06) |
 | D-07 | Fondo lima ausente en la ilustración del paso 1 del onboarding | Baja | Corregido |
 
 ## 6.7 Conclusión
-La lógica de dinero está cubierta por tests unitarios y los flujos de entrada por e2e. Todo se ejecuta en cada push. Las pruebas manuales en iPhone detectaron 5 defectos de usabilidad, ya corregidos. Antes del pitch queda completar las pruebas multiusuario, sobre todo **MP-11 (aislamiento entre pisos)**, que valida el requisito de seguridad más importante.
+La lógica de dinero está cubierta por tests unitarios y los flujos de entrada por e2e. Todo se ejecuta en cada push. Las pruebas manuales en iPhone detectaron 5 defectos de usabilidad, ya corregidos. Las 18 pruebas manuales en producción se superaron, incluida **MP-11 (aislamiento entre pisos)**, que valida el requisito de seguridad más importante.

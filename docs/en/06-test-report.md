@@ -89,8 +89,6 @@ Every push to `main` runs `.github/workflows/ci.yml` (lint → unit → e2e). Gi
 | MP-17 | FR-24 | With a test account in a 2-person flat, delete the account | The other sees "Flatmate N", their balances don't change and the former flatmate leaves the rota | ✅ |
 | MP-18 | FR-24 | Delete an account that is alone in a flat | The flat disappears | ✅ |
 
-> Complete the ⏳ items in the test session with all 3 team members.
-
 ## 6.6 Defects found in manual testing
 | ID | Description | Severity | Status |
 |---|---|---|---|
@@ -99,8 +97,8 @@ Every push to `main` runs `.github/workflows/ci.yml` (lint → unit → e2e). Gi
 | D-03 | Content went under the clock/Dynamic Island and "Log out" disappeared when scrolling | Medium | Fixed v0.3 (fixed header + safe areas) |
 | D-04 | Supabase error in English ("Anonymous sign-ins are disabled") with the UI in Spanish | Medium | Fixed v0.4 (pre-validation + mapping) |
 | D-05 | The typed password couldn't be shown | Low | Fixed v0.4 |
-| D-06 | With the keyboard open, the lower field was hidden | Medium | Fixed v0.4 (MP-06 pending confirmation) |
+| D-06 | With the keyboard open, the lower field was hidden | Medium | Fixed v0.4 (verified in MP-06) |
 | D-07 | Lime background missing in the onboarding step 1 illustration | Low | Fixed |
 
 ## 6.7 Conclusion
-Money logic is covered by unit tests and entry flows by e2e. Everything runs on every push. Manual iPhone testing found 5 usability defects, all fixed. Before the pitch, the multi-user tests remain, above all **MP-11 (isolation between flats)**, which validates the most important security requirement.
+Money logic is covered by unit tests and entry flows by e2e. Everything runs on every push. Manual iPhone testing found 5 usability defects, all fixed. All 18 manual tests in production passed, including **MP-11 (isolation between flats)**, which validates the most important security requirement.

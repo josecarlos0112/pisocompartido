@@ -128,5 +128,5 @@ Criteria, by weight: **deadline** (4 days), **security**, **cost**, **team exper
 | Jest + Cypress | Equivalent, but more setup with Vite |
 | Jenkins / GitLab CI | Need their own server or moving the repository |
 
-### Summary for Q&A
-> "We chose on deadline and security. We know Laravel and AWS from work, but building the server, API and login by hand didn't fit in 4 days. Supabase gives us PostgreSQL with row-level security and Vercel gives continuous deployment, both free. And since Supabase is open source on PostgreSQL, we can move it to AWS when needed without rewriting the app."
+### Summary
+Technologies were chosen on deadline and security. The team knew Laravel and AWS, but they required building the server, API and authentication by hand, which was not feasible in 4 days. Supabase provides PostgreSQL with row-level security and Vercel provides continuous deployment, both at no cost. Since Supabase is open source on PostgreSQL, it can be moved to AWS when needed without rewriting the application.

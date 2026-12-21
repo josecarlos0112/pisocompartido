@@ -128,5 +128,5 @@ Criterios, por orden de peso: **plazo** (4 días), **seguridad**, **coste**, **e
 | Jest + Cypress | Equivalentes, pero más configuración con Vite |
 | Jenkins / GitLab CI | Requieren servidor propio o mover el repositorio |
 
-### Resumen para el turno de preguntas
-> "Elegimos por plazo y seguridad. Conocemos Laravel y AWS por el trabajo, pero montar servidor, API y login a mano no cabía en 4 días. Supabase nos da PostgreSQL con seguridad por fila y Vercel el despliegue continuo, ambos gratis. Y como Supabase es software libre sobre PostgreSQL, podemos llevarlo a AWS cuando haga falta sin reescribir la app."
+### Resumen
+Las tecnologías se eligieron por plazo y seguridad. Laravel y AWS eran conocidos por el equipo, pero exigían montar servidor, API y autenticación a mano, algo inviable en 4 días. Supabase aporta PostgreSQL con seguridad por fila y Vercel el despliegue continuo, ambos sin coste. Al ser Supabase software libre sobre PostgreSQL, puede trasladarse a AWS cuando sea necesario sin reescribir la aplicación.
