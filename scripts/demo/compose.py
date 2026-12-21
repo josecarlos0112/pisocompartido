@@ -1,11 +1,15 @@
-import cv2, json, sys, os, subprocess, math
-SRC = '/home/claude/rec/hd2'; OUT = '/home/claude/rec/gif'
+import cv2, json, sys, os, subprocess, math, tempfile
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+# Uso: python3 scripts/demo/compose.py 1-onboarding 2-gasto ...  (opcional: DEMO_SRC y DEMO_OUT)
+SRC = os.environ.get('DEMO_SRC', os.path.join(ROOT, '.demo-rec', 'hd'))
+OUT = os.environ.get('DEMO_OUT', os.path.join(ROOT, 'docs', 'media'))
+TMP = tempfile.mkdtemp(prefix='demo_')
 FPS = 12; W, H = 780, 1688; OW = 360; OH = round(OW * H / W) // 2 * 2
 
 def compose(name):
     d = json.load(open(f'{SRC}/{name}.json')); ev = d['events']; fr = d['frames']
     start = max(0, ev[0]['t'] - 0.4); end = fr[-1]['t'] - 0.1
-    tmp = f'/tmp/v4_{name}'; os.makedirs(tmp, exist_ok=True)
+    tmp = f'{TMP}/v4_{name}'; os.makedirs(tmp, exist_ok=True)
     cx, cy, z = W / 2, H / 2, 1.0          # cámara actual
     sp = 0.0  # intensidad del foco (0 = sin foco)
     k = 0
@@ -40,7 +44,7 @@ def compose(name):
             k = (1 - 0.42 * sp * dist)
             out = (out.astype(np.float32) * k[..., None]).astype(np.uint8) if out.ndim == 3 else out
         cv2.imwrite(f'{tmp}/{i:05d}.png', out)
-    pal = f'/tmp/pal_{name}.png'
+    pal = f'{TMP}/pal_{name}.png'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/%05d.png',
                     '-vf', 'palettegen=max_colors=96:stats_mode=diff', pal], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/%05d.png', '-i', pal,

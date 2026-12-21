@@ -1,10 +1,13 @@
-import { chromium } from '/home/claude/pisocompartido/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import fs from 'fs';
-const BASE = 'http://localhost:4174';
-const OUT = '/home/claude/rec/hd_en';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const BASE = process.env.DEMO_URL || 'http://localhost:4174';
+const OUT = process.env.DEMO_OUT || path.join(ROOT, '.demo-rec', 'hd_en');
 fs.mkdirSync(OUT, { recursive: true });
 
-const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none', '--force-device-scale-factor=2'] });
+const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--no-sandbox', '--font-render-hinting=none', '--force-device-scale-factor=2'] });
 
 // Indicador de toque visible en el vídeo
 const TAP_CSS = `
