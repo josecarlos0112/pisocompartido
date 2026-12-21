@@ -1,6 +1,6 @@
 # 1. Business Case — piso/compartido
 
-**Equipo:** José Carlos Zorrilla · Dmitry Kravets · Jorge Romojaro
+**Equipo:** José Carlos Zorrilla · Dmitry Kravets · Jorge Romojaro · Mohamed ElGhali Sabil
 **Fecha:** diciembre 2026 · Grado en Ingeniería Informática, UAX
 
 ## 1.1 Problema

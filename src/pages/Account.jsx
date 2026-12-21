@@ -10,7 +10,7 @@ import PasswordInput from '../components/PasswordInput.jsx';
 import Sheet from '../components/Sheet.jsx';
 import { computeBalances } from '../lib/balances.js';
 
-const TEAM = ['José Carlos Zorrilla', 'Dmitry Kravets', 'Jorge Romojaro'];
+const TEAM = ['José Carlos Zorrilla', 'Dmitry Kravets', 'Jorge Romojaro', 'Mohamed ElGhali Sabil'];
 
 export default function Account({ session, onReplayOnboarding }) {
   const { t, lang } = useI18n();

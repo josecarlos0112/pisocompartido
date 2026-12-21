@@ -5,7 +5,7 @@ App web para gestionar los **gastos y tareas de un piso compartido**: quién ha 
 **Demo:** https://pisocompartido-tau.vercel.app
 
 Capstone Project · Checkpoint 3 · Ingeniería Informática UAX 2026/27
-Equipo: José Carlos Zorrilla · Dimtry Kravets · Jorge Romojaro
+Equipo: José Carlos Zorrilla · Dmitry Kravets · Jorge Romojaro · Mohamed ElGhali Sabil
 
 ## Stack
 | Capa | Tecnología |
