@@ -1,6 +1,6 @@
 # 6. Informe de pruebas
 
-Versión evaluada: **v0.5** (commit `be3f77f`) · Entorno: https://pisocompartido-tau.vercel.app
+Versión evaluada: **v0.5** (commit `0494abc`) · Entorno: https://pisocompartido-tau.vercel.app
 
 ## 6.1 Estrategia
 | Nivel | Herramienta | Qué cubre | Automatizado |

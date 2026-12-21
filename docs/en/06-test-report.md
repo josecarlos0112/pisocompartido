@@ -1,6 +1,6 @@
 # 6. Test report
 
-Version under test: **v0.5** (commit `be3f77f`) · Environment: https://pisocompartido-tau.vercel.app
+Version under test: **v0.5** (commit `0494abc`) · Environment: https://pisocompartido-tau.vercel.app
 
 ## 6.1 Strategy
 | Level | Tool | Coverage | Automated |
