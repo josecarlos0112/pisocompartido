@@ -90,3 +90,43 @@ Known MVP limitation: email confirmation is disabled to speed up the demo. It wo
 | Languages | Custom ES/EN dictionary (`src/lib/i18n.jsx`) with a React context; initial language from the browser, saved in `localStorage` |
 | Errors | `src/lib/errors.js` validates before sending and maps Supabase/network errors to actionable messages |
 | Motion | CSS animations disabled with `prefers-reduced-motion` |
+
+## 5.7 Technology decisions and alternatives evaluated
+Criteria, by weight: **deadline** (4 days), **security**, **cost**, **team experience** and **scalability**. Score from 1 (poor) to 3 (good).
+
+### Backend and database
+| Option | Deadline | Security | Cost | Experience | Scale | Total |
+|---|---|---|---|---|---|---|
+| **Supabase (PostgreSQL + Auth + API + RLS)** ✅ | 3 | 3 | 3 | 2 | 3 | **14** |
+| Laravel + MySQL on a VPS/EC2 | 1 | 2 | 2 | 3 | 2 | 10 |
+| Native AWS (Cognito + API Gateway + Lambda + RDS) | 1 | 3 | 2 | 2 | 3 | 11 |
+| Firebase (Firestore) | 3 | 2 | 3 | 1 | 3 | 12 |
+
+**Conclusion:** Supabase provides authentication, API and row-level security out of the box on standard PostgreSQL (relational SQL, not NoSQL like Firebase). We know Laravel and AWS from work, but they require building and securing the server, API and login by hand, which didn't fit in 4 days. AWS remains the target for the B2B phase (doc 10).
+
+### Frontend hosting
+| Option | Deadline | Security | Cost | Experience | Scale | Total |
+|---|---|---|---|---|---|---|
+| **Vercel** ✅ | 3 | 3 | 3 | 2 | 3 | **14** |
+| AWS S3 + CloudFront / Amplify | 2 | 3 | 2 | 3 | 3 | 13 |
+| Netlify | 3 | 3 | 3 | 1 | 3 | 13 |
+| Own server (EC2 + Nginx) | 1 | 2 | 2 | 3 | 2 | 10 |
+
+**Conclusion:** Vercel deploys on every push, creates a preview URL per branch and gives HTTPS with no setup. S3 + CloudFront would be equivalent but needs more configuration (certificates, invalidations, our own pipeline).
+
+### Frontend
+| Option | Reason |
+|---|---|
+| **React + Vite** ✅ | Industry standard, large ecosystem, builds in seconds; fits the PWA |
+| Blade (Laravel) | Tied to our own backend, which we ruled out |
+| Native app (Swift/Kotlin) | Two codebases and app stores: out of scope for the deadline |
+
+### Testing and CI
+| Option | Reason |
+|---|---|
+| **Vitest + Playwright + GitHub Actions** ✅ | Vitest shares Vite's config; Playwright tests in a real browser; Actions is built into the repo and free |
+| Jest + Cypress | Equivalent, but more setup with Vite |
+| Jenkins / GitLab CI | Need their own server or moving the repository |
+
+### Summary for Q&A
+> "We chose on deadline and security. We know Laravel and AWS from work, but building the server, API and login by hand didn't fit in 4 days. Supabase gives us PostgreSQL with row-level security and Vercel gives continuous deployment, both free. And since Supabase is open source on PostgreSQL, we can move it to AWS when needed without rewriting the app."

@@ -29,13 +29,13 @@ Tip: to present in English, switch each phone to **EN** in *My account → Langu
 ## 9.3 Script (3 minutes)
 | Sec. | Who | Phone | Action | What to say |
 |---|---|---|---|---|
-| 0–20 | Dmitry | A (Ana) | Open the flat → **Balance** | “Ana is owed money; here she sees how much and who owes it.” |
-| 20–60 | Dmitry | A | **+ Expense** → “Pizzas” · €30 → Add → Balance | “Logging an expense takes 10 seconds and the balance updates instantly.” |
-| 60–80 | Dmitry | B (Beto) | Refresh → Balance | “On Beto’s phone, what he owes already shows.” |
-| 80–110 | Dmitry | A | Expenses → **⋯** on “Pizzas” → Edit → €36 → Save | “If you make a mistake, you edit it and everything adds up again.” |
-| 110–140 | Dmitry | A | Tap Beto’s face → tap his photo | “Each flatmate’s profile: what they’ve paid, their balance and their chores.” |
-| 140–170 | Dmitry | A | **Chores** | “The rota rotates by itself every Monday.” |
-| 170–180 | Dmitry | — | Back to the deck | — |
+| 0–20 | Mohamed | A (Ana) | Open the flat → **Balance** | “Ana is owed money; here she sees how much and who owes it.” |
+| 20–60 | Mohamed | A | **+ Expense** → “Pizzas” · €30 → Add → Balance | “Logging an expense takes 10 seconds and the balance updates instantly.” |
+| 60–80 | Mohamed | B (Beto) | Refresh → Balance | “On Beto’s phone, what he owes already shows.” |
+| 80–110 | Mohamed | A | Expenses → **⋯** on “Pizzas” → Edit → €36 → Save | “If you make a mistake, you edit it and everything adds up again.” |
+| 110–140 | Mohamed | A | Tap Beto’s face → tap his photo | “Each flatmate’s profile: what they’ve paid, their balance and their chores.” |
+| 140–170 | Mohamed | A | **Chores** | “The rota rotates by itself every Monday.” |
+| 170–180 | Mohamed | — | Back to the deck | — |
 
 **Optional, if there’s time:** with **Dani** → *Join with code* → `PZN4K7` → appears in Ana’s flat after refreshing.
 

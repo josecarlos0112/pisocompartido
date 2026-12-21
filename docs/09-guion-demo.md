@@ -27,13 +27,13 @@ Estado inicial del piso: 5 gastos (Mercadona, luz, internet, basura y una cena s
 ## 9.3 Guion (3 minutos)
 | Seg. | Quién | Móvil | Acción | Qué decir |
 |---|---|---|---|---|
-| 0–20 | Dmitry | A (Ana) | Abrir el piso → **Balance** | “A Ana le deben dinero; aquí ve cuánto y quién se lo debe.” |
-| 20–60 | Dmitry | A | **+ Gasto** → “Pizzas” · 30 € → Añadir → Balance | “Apuntar un gasto lleva 10 segundos y el saldo se recalcula al momento.” |
-| 60–80 | Dmitry | B (Beto) | Refrescar → Balance | “En el móvil de Beto ya aparece lo que debe.” |
-| 80–110 | Dmitry | A | Gastos → **⋯** en “Pizzas” → Editar → 36 € → Guardar | “Si te equivocas, se edita y todo cuadra solo.” |
-| 110–140 | Dmitry | A | Tocar la cara de Beto → tocar su foto | “Perfil de cada compañero: lo que ha pagado, su saldo y sus tareas.” |
-| 140–170 | Dmitry | A | **Tareas** | “Los turnos rotan solos cada lunes.” |
-| 170–180 | Dmitry | — | Volver a la presentación | — |
+| 0–20 | Mohamed | A (Ana) | Abrir el piso → **Balance** | “A Ana le deben dinero; aquí ve cuánto y quién se lo debe.” |
+| 20–60 | Mohamed | A | **+ Gasto** → “Pizzas” · 30 € → Añadir → Balance | “Apuntar un gasto lleva 10 segundos y el saldo se recalcula al momento.” |
+| 60–80 | Mohamed | B (Beto) | Refrescar → Balance | “En el móvil de Beto ya aparece lo que debe.” |
+| 80–110 | Mohamed | A | Gastos → **⋯** en “Pizzas” → Editar → 36 € → Guardar | “Si te equivocas, se edita y todo cuadra solo.” |
+| 110–140 | Mohamed | A | Tocar la cara de Beto → tocar su foto | “Perfil de cada compañero: lo que ha pagado, su saldo y sus tareas.” |
+| 140–170 | Mohamed | A | **Tareas** | “Los turnos rotan solos cada lunes.” |
+| 170–180 | Mohamed | — | Volver a la presentación | — |
 
 **Opcional, si sobra tiempo:** con **Dani** → *Unirme con código* → `PZN4K7` → aparece en el piso de Ana al refrescar.
 

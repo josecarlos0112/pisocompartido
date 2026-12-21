@@ -52,7 +52,7 @@ Metodología: la misma que en el MVP (modelo en V, CI/CD y desarrollo con IA rev
 | 1 · Base sólida | Ene–Mar | Staging, Sentry, copias, gastos recurrentes, notificaciones push | **v1.0 pública** |
 | 2 · IA y Premium | Abr–Jun | Escaneo de tickets, repartos por %, saldos en tiempo real, cobro con Stripe | **Lanzamiento Premium** |
 | 3 · Pagos y móvil | Jul–Sep | Bizum desde "Para quedar en paz", login Google/Apple, apps iOS y Android | **Apps en las tiendas** |
-| 4 · B2B | Oct–Dic | Panel para residencias, multi-piso, exportación contable, contrato RGPD (DPA) | **Primer cliente B2B** |
+| 4 · B2B | Oct–Dic | Panel para residencias, multi-piso, exportación contable, contrato RGPD (DPA), **Supabase autoalojado en AWS** (EC2 + RDS + S3) | **Primer cliente B2B** |
 
 ```mermaid
 gantt
@@ -86,5 +86,19 @@ gantt
 |---|---|
 | Integración con Bizum compleja o costosa | Empezar con enlace de pago y pasarela (Redsys) antes que integración directa |
 | Coste de IA por ticket | Solo en Premium; límite mensual por piso |
-| Dependencia de Supabase | PostgreSQL estándar: el esquema es migrable |
+| Dependencia de Supabase | Supabase es software libre: en la fase 4 se autoaloja en AWS (EC2 + RDS PostgreSQL + S3), sin reescribir la app |
 | Normativa de pagos (PSD2) | No custodiar dinero: la app inicia el pago, el banco lo ejecuta |
+
+## 10.6 Puesta en producción en AWS (fase 4)
+Para clientes B2B que exijan controlar dónde están sus datos, Supabase (software libre) se despliega en una cuenta propia de AWS. **El código de la app no cambia**: misma API, mismas políticas RLS y mismos tests.
+
+| Pieza | Servicio AWS |
+|---|---|
+| Supabase (Auth, API, Realtime) | EC2 con Docker (o ECS), en eu-west / eu-south |
+| Base de datos | RDS PostgreSQL Multi-AZ con copias automáticas |
+| Fotos y tickets | S3 con cifrado y acceso privado |
+| Web | CloudFront (o seguir en Vercel) |
+| Secretos y monitorización | Secrets Manager + CloudWatch |
+| Despliegue | El mismo GitHub Actions, añadiendo un paso que publica en AWS |
+
+Por qué no desde el principio: montar y mantener esta infraestructura cuesta tiempo y dinero que en las fases 1–3 no aporta valor al usuario. El equipo ya trabaja con EC2 y la gestión de servidores, así que la migración es asumible cuando haya clientes que la paguen.

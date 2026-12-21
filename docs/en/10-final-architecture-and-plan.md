@@ -52,7 +52,7 @@ Method: the same as the MVP (V-model, CI/CD and AI-assisted development reviewed
 | 1 · Solid base | Jan–Mar | Staging, Sentry, backups, recurring expenses, push notifications | **Public v1.0** |
 | 2 · AI and Premium | Apr–Jun | Receipt scanning, % splits, real-time balances, Stripe billing | **Premium launch** |
 | 3 · Payments and mobile | Jul–Sep | Bizum from "To settle up", Google/Apple sign-in, iOS and Android apps | **Apps in the stores** |
-| 4 · B2B | Oct–Dec | Dashboard for student halls, multi-flat, accounting export, GDPR contract (DPA) | **First B2B customer** |
+| 4 · B2B | Oct–Dec | Dashboard for student halls, multi-flat, accounting export, GDPR contract (DPA), **self-hosted Supabase on AWS** (EC2 + RDS + S3) | **First B2B customer** |
 
 ```mermaid
 gantt
@@ -86,5 +86,19 @@ gantt
 |---|---|
 | Bizum integration complex or costly | Start with a payment link and gateway (Redsys) before direct integration |
 | AI cost per receipt | Premium only; monthly limit per flat |
-| Supabase dependency | Standard PostgreSQL: the schema can be migrated |
+| Supabase dependency | Supabase is open source: in phase 4 it is self-hosted on AWS (EC2 + RDS PostgreSQL + S3), without rewriting the app |
 | Payment regulation (PSD2) | Never hold money: the app starts the payment, the bank executes it |
+
+## 10.6 Production on AWS (phase 4)
+For B2B customers who need control over where their data lives, Supabase (open source) is deployed in our own AWS account. **The app code doesn't change**: same API, same RLS policies and same tests.
+
+| Piece | AWS service |
+|---|---|
+| Supabase (Auth, API, Realtime) | EC2 with Docker (or ECS), in eu-west / eu-south |
+| Database | RDS PostgreSQL Multi-AZ with automatic backups |
+| Photos and receipts | S3 with encryption and private access |
+| Web | CloudFront (or stay on Vercel) |
+| Secrets and monitoring | Secrets Manager + CloudWatch |
+| Deployment | The same GitHub Actions, with an extra step that deploys to AWS |
+
+Why not from the start: building and running this infrastructure costs time and money that brings users no value in phases 1–3. The team already works with EC2 and server administration, so the migration is manageable once there are customers paying for it.
